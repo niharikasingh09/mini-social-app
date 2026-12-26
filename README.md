@@ -52,5 +52,5 @@ Open http://localhost:5173
 | POST | /api/posts/:id/comments | Add a comment (login required) |
 
 ## Live Demo
-- Frontend: add your Vercel link
-- Backend: add your Render link
+- Frontend: https://mini-social-app-frontend-six.vercel.app
+- Backend: https://mini-social-app-2.onrender.com/api/posts
