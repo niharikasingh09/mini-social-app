@@ -1,15 +1,56 @@
 # Mini Social Post App
-React (Vite) + Express + MongoDB, with a feed inspired by TaskPlanet's Social page.
 
-## Run locally
-1. `cd backend && npm install`, copy `.env.example` to `.env`, fill it in, then `npm start`
-2. `cd frontend && npm install`, copy `.env.example` to `.env`, then `npm run dev`
+A full-stack social feed inspired by the Social page of the TaskPlanet app.
 
-## Deploy
-1. MongoDB Atlas: create a free cluster and database user, allow network access from 0.0.0.0/0, copy the connection string.
-2. Render (Web Service): root `backend`, build `npm install`, start `npm start`, env `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`.
-3. Vercel: root `frontend`, env `VITE_API_URL` = Render URL (no trailing slash).
-4. Set `CLIENT_URL` on Render to the Vercel URL (no trailing slash) and redeploy.
+## Features
+- Sign up and log in with email and password
+- Create posts with text, an image, or both
+- Public feed with All Post, Most Liked and Most Commented tabs
+- Like and comment, with usernames saved
+- Paginated feed ("Load more")
 
-## Notes
-Two collections (`users`, `posts`). Images are resized in the browser and stored in the post document.
+## Tech Stack
+- **Frontend:** React (Vite), plain CSS
+- **Backend:** Node.js, Express
+- **Database:** MongoDB (two collections: `users` and `posts`)
+- **Auth:** JWT, with passwords hashed using bcrypt
+
+## Project Structure
+```
+backend/    Express API
+frontend/   React app
+```
+
+## Run Locally
+You need Node.js and a MongoDB connection string.
+
+**Backend**
+```
+cd backend
+npm install
+copy .env.example .env    # then fill in the values
+npm start
+```
+
+**Frontend** (in a second terminal)
+```
+cd frontend
+npm install
+copy .env.example .env
+npm run dev
+```
+Open http://localhost:5173
+
+## API
+| Method | Route | Purpose |
+|---|---|---|
+| POST | /api/auth/signup | Create an account |
+| POST | /api/auth/login | Log in |
+| GET | /api/posts | Get the feed |
+| POST | /api/posts | Create a post (login required) |
+| POST | /api/posts/:id/like | Like or unlike (login required) |
+| POST | /api/posts/:id/comments | Add a comment (login required) |
+
+## Live Demo
+- Frontend: add your Vercel link
+- Backend: add your Render link
